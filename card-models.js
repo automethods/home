@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t } from './i18n.js?v=0.5.23';
+import { t } from './i18n.js?v=0.5.24';
 import { addBusLights } from './bus-lights.js';
 
 const loader = new GLTFLoader();
@@ -25,11 +25,15 @@ function normalize(root, length) {
   return group;
 }
 
-async function serviceBay(viewport) {
+async function projectModel(viewport) {
   const project = viewport.closest('.card').querySelector('.action').href;
   const { MeshoptDecoder } = await import(new URL('vendor/three/libs/meshopt_decoder.module.js', project));
-  const workshopLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const load = (file, revision = '') => workshopLoader.loadAsync(new URL(`models/${file}.glb${revision}`, project).href);
+  const projectLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const load = (file, revision = '') => projectLoader.loadAsync(new URL(`models/${file}.glb${revision}`, project).href);
+  if (viewport.dataset.scene === 'gaz53') {
+    const truck = await load('chassis');
+    return normalize(truck.scene, 4);
+  }
   const [car, lift, changer] = await Promise.all([
     load('tesla-lift'), load('lift-ukrainian', '?v=native-controls'), load('tyre-changer'),
   ]);
@@ -99,11 +103,11 @@ async function createView(viewport) {
     const radius = bounds.getBoundingSphere(new THREE.Sphere()).radius;
     const vertical = THREE.MathUtils.degToRad(camera.fov / 2);
     const angle = Math.min(vertical, Math.atan(Math.tan(vertical) * camera.aspect));
-    const framing = { obd: 0.95, vehicleSim: 1.06, serviceEquipment: 0.92 };
+    const framing = { obd: 0.95, vehicleSim: 1.06, serviceEquipment: 0.92, gaz53: 0.86 };
     const distance = radius / Math.sin(angle) * (framing[key] ?? 0.78);
     controls.target.copy(center);
     const direction = key === 'vehicleSim' ? new THREE.Vector3(1.1, 1.03, -1.4)
-      : new THREE.Vector3(1.1, 0.65, key === 'vehicle' ? -1.4 : 1.4);
+      : new THREE.Vector3(1.1, 0.65, key === 'vehicle' || key === 'gaz53' ? -1.4 : 1.4);
     camera.position.copy(center).add(direction.normalize().multiplyScalar(distance));
     controls.minDistance = distance * 0.5;
     controls.maxDistance = distance * 2;
@@ -169,8 +173,8 @@ async function createView(viewport) {
       model.add(vehicle);
     });
     viewport.dataset.vehicleCount = String(vehicles.length);
-  } else if (key === 'serviceEquipment') {
-    model = await serviceBay(viewport);
+  } else if (key === 'serviceEquipment' || key === 'gaz53') {
+    model = await projectModel(viewport);
   } else {
     const files = { vehicle: 'sports-car-rich', powertrain: 'chassis', gearbox: 'gearbox', commercial: 'commercial-fleet',
       obd: 'obd-diagnostics', vehicleSim: 'vehicle-test-cell' };
@@ -218,7 +222,7 @@ function mountView(viewport) {
   });
 }
 
-const lazyScenes = new Set(['vehicleSim', 'serviceEquipment']);
+const lazyScenes = new Set(['vehicleSim', 'serviceEquipment', 'gaz53']);
 const nearViewport = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;

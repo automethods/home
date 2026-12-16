@@ -165,7 +165,11 @@ const messages = {
     "serviceEquipmentTitle": "Basic Vehicle Service Lab",
     "modelServiceEquipment": "3D service bay with a car, lift and tyre changer",
     "loadingServiceEquipment": "Loading the service bay…",
-    "serviceEquipmentIntro": "Operate a tyre changer, wheel balancer and lift. Check wheel alignment and aim headlamps in a virtual workshop."
+    "serviceEquipmentIntro": "Operate a tyre changer, wheel balancer and lift. Check wheel alignment and aim headlamps in a virtual workshop.",
+    "gaz53Title": "GAZ-53 Service and Learning",
+    "modelGaz53": "Interactive 3D model of the GAZ-53A truck",
+    "loadingGaz53": "Loading the GAZ-53A…",
+    "gaz53Intro": "Explore the engine, gearbox and suspension in 15 interactive lessons. Remove a wheel, inspect the hub and check the driveline from the inspection pit."
   },
   "uk": {
     "projectOverview": "Про проєкт",
@@ -333,7 +337,11 @@ const messages = {
     "serviceEquipmentTitle": "Лабораторія основ автосервісу",
     "modelServiceEquipment": "Тривимірний сервісний пост з автомобілем, підйомником і шиномонтажним стендом",
     "loadingServiceEquipment": "Завантаження сервісного поста…",
-    "serviceEquipmentIntro": "Працюйте на шиномонтажному й балансувальному стендах та підйомнику. Перевіряйте кути встановлення коліс і регулюйте фари."
+    "serviceEquipmentIntro": "Працюйте на шиномонтажному й балансувальному стендах та підйомнику. Перевіряйте кути встановлення коліс і регулюйте фари.",
+    "gaz53Title": "ГАЗ-53 — будова й обслуговування",
+    "modelGaz53": "Інтерактивна 3D-модель вантажного автомобіля ГАЗ-53А",
+    "loadingGaz53": "Завантаження ГАЗ-53А…",
+    "gaz53Intro": "Вивчіть будову двигуна, коробки передач і підвіски у 15 інтерактивних уроках. Зніміть колесо, огляньте маточину й перевірте карданну передачу з оглядової канави."
   }
 };
 let language = globalThis.AutoMethodsLanguage?.language || 'en';

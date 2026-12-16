@@ -34,7 +34,8 @@ def verified_files(archive, release, label):
 
 
 def assemble(root, manifest, archive, mechanics_archive=None, tea_archive=None, engine_archive=None,
-             cea_archive=None, obd_archive=None, vehicle_sim_archive=None, service_equipment_archive=None):
+             cea_archive=None, obd_archive=None, vehicle_sim_archive=None, service_equipment_archive=None,
+             gaz53_archive=None):
     release = manifest['automobile']
     files = {name: content for name, content in verified_files(archive, release, 'Automobile').items()
              if not is_research_document(name)}
@@ -45,7 +46,8 @@ def assemble(root, manifest, archive, mechanics_archive=None, tea_archive=None, 
             ('tea', 'TEA', tea_archive), ('engine', 'ICE', engine_archive),
             ('cea', 'CEA', cea_archive), ('obd-2', 'OBD II Lab', obd_archive),
             ('vehicle-sim', 'Vehicle Testing on a Roller Dynamometer', vehicle_sim_archive),
-            ('service-equipment', 'Basic Vehicle Service Lab', service_equipment_archive)]:
+            ('service-equipment', 'Basic Vehicle Service Lab', service_equipment_archive),
+            ('gaz-53', 'GAZ-53 Service and Learning', gaz53_archive)]:
         if slug not in manifest:
             continue
         if project_archive is None:
@@ -90,7 +92,8 @@ def main():
     obd = download_release(manifest['obd-2']) if 'obd-2' in manifest else None
     vehicle_sim = download_release(manifest['vehicle-sim']) if 'vehicle-sim' in manifest else None
     service_equipment = download_release(manifest['service-equipment']) if 'service-equipment' in manifest else None
-    assemble(root, manifest, archive, mechanics, tea, engine, cea, obd, vehicle_sim, service_equipment)
+    gaz53 = download_release(manifest['gaz-53']) if 'gaz-53' in manifest else None
+    assemble(root, manifest, archive, mechanics, tea, engine, cea, obd, vehicle_sim, service_equipment, gaz53)
 
 
 if __name__ == '__main__':
